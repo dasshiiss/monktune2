@@ -9,11 +9,11 @@ namespace
         MonkLook()
         {
             setColour (juce::Slider::rotarySliderFillColourId, purple);
-            setColour (juce::Slider::rotarySliderOutlineColourId, 0xff343440);
+            setColour (juce::Slider::rotarySliderOutlineColourId, juce::Colour (0xff343440));
             setColour (juce::Slider::thumbColourId, juce::Colours::white);
-            setColour (juce::ComboBox::backgroundColourId, 0xff171923);
+            setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff171923));
             setColour (juce::ComboBox::textColourId, juce::Colours::white);
-            setColour (juce::ComboBox::outlineColourId, 0xff343440);
+            setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff343440));
         }
         void drawRotarySlider (juce::Graphics& g, int x, int y, int w, int h,
             float pos, float start, float end, juce::Slider&) override
@@ -21,9 +21,9 @@ namespace
             auto r = juce::Rectangle<float> ((float)x + 5, (float)y + 5, (float)w - 10, (float)h - 10);
             auto c = r.getCentre();
             const float radius = juce::jmin (r.getWidth(), r.getHeight()) * 0.5f;
-            g.setColour (0xff050609); g.fillEllipse (r);
-            g.setColour (0xff292b36); g.drawEllipse (r, 2.0f);
-            g.setColour (0xff3b3d4b); g.drawEllipse (r.reduced (5), 1.0f);
+            g.setColour (juce::Colour (0xff050609)); g.fillEllipse (r);
+            g.setColour (juce::Colour (0xff292b36)); g.drawEllipse (r, 2.0f);
+            g.setColour (juce::Colour (0xff3b3d4b)); g.drawEllipse (r.reduced (5), 1.0f);
             juce::Path arc;
             arc.addCentredArc (c.x, c.y, radius - 7, radius - 7, 0.0f, start, start + pos * (end - start), true);
             g.setColour (purple); g.strokePath (arc, juce::PathStrokeType (4.0f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
@@ -80,7 +80,7 @@ void MonkTuneAudioProcessorEditor::paint (juce::Graphics& g)
     g.fillAll (bg);
     auto bounds = getLocalBounds().toFloat();
     g.setColour (panel); g.fillRoundedRectangle (bounds.reduced (10), 18.0f);
-    g.setColour (0xff292b38); g.drawRoundedRectangle (bounds.reduced (10), 18.0f, 1.0f);
+    g.setColour (juce::Colour (0xff292b38)); g.drawRoundedRectangle (bounds.reduced (10), 18.0f, 1.0f);
 
     // Large spectral-style center orb inspired by the reference layout.
     auto orb = juce::Rectangle<float> (80, 85, 300, 260);
@@ -101,9 +101,9 @@ void MonkTuneAudioProcessorEditor::paint (juce::Graphics& g)
     g.setColour (cyan.withAlpha (0.9f));
     g.drawLine (c.x - 20, c.y + 25, c.x + 35, c.y + 5, 2.0f);
 
-    g.setColour (0xff292b38);
+    g.setColour (juce::Colour (0xff292b38));
     g.drawLine (28, 380, 732, 380, 1.0f);
-    g.setColour (0xff8f91a3);
+    g.setColour (juce::Colour (0xff8f91a3));
     g.setFont (12.0f);
     g.drawText ("MONOPHONIC PITCH CORRECTION", 28, 468, 300, 18, juce::Justification::left);
     g.drawText ("KEY / SCALE", 430, 405, 120, 18, juce::Justification::left);

@@ -6,7 +6,7 @@ class MonkTuneAudioProcessorEditor : public juce::AudioProcessorEditor
 {
 public:
     explicit MonkTuneAudioProcessorEditor (MonkTuneAudioProcessor&);
-    ~MonkTuneAudioProcessorEditor() override = default;
+    ~MonkTuneAudioProcessorEditor() override;
     void paint (juce::Graphics&) override;
     void resized() override;
 
